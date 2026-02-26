@@ -1,0 +1,395 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8"/>
+  <meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover"/>
+  <title>Radhika — Red Carpet Moment</title>
+  <meta name="theme-color" content="#8b0000"/>
+  <style>
+    :root{
+      --red0:#3a0000; --red1:#6b0000; --red2:#a00000;
+      --gold:#ffcc55; --gold2:#ffe2a8;
+      --ink:#12070a; --mut:rgba(18,7,10,.70);
+      --glass:rgba(255,255,255,.88); --glass2:rgba(255,255,255,.74);
+      --shadow: 0 22px 70px rgba(18,7,10,.24); --r: 22px;
+    }
+    *{box-sizing:border-box}
+    html,body{height:100%}
+    body{
+      margin:0;
+      font-family: ui-rounded, system-ui, -apple-system, Segoe UI, Roboto, Helvetica, Arial, "Apple Color Emoji","Segoe UI Emoji";
+      color:var(--ink);
+      background:
+        radial-gradient(1200px 750px at 25% 10%, rgba(255,204,85,.42), transparent 60%),
+        radial-gradient(900px 650px at 85% 25%, rgba(255,255,255,.20), transparent 60%),
+        linear-gradient(145deg, var(--red0), var(--red1), var(--red2));
+      background-size: 160% 160%;
+      animation: bg 10.5s ease-in-out infinite;
+      overflow-x:hidden;
+      overscroll-behavior:none;
+    }
+    @keyframes bg{0%{background-position:0% 45%}50%{background-position:100% 55%}100%{background-position:0% 45%}}
+
+    .glitter{position:fixed; inset:0; pointer-events:none;
+      background:
+        radial-gradient(2px 2px at 12% 22%, rgba(255,255,255,.55), transparent 60%),
+        radial-gradient(2px 2px at 28% 68%, rgba(255,255,255,.35), transparent 60%),
+        radial-gradient(1.5px 1.5px at 48% 18%, rgba(255,255,255,.55), transparent 60%),
+        radial-gradient(2px 2px at 70% 48%, rgba(255,255,255,.35), transparent 60%),
+        radial-gradient(1.5px 1.5px at 86% 76%, rgba(255,255,255,.55), transparent 60%),
+        radial-gradient(1.5px 1.5px at 56% 88%, rgba(255,255,255,.35), transparent 60%);
+      opacity:.55; mix-blend-mode: screen;
+    }
+
+    .wrap{min-height:100%; padding:16px 14px 26px; display:flex; justify-content:center; align-items:flex-start;}
+    .phone{width:min(590px, 100%); margin:0 auto;}
+
+    .top{display:flex; justify-content:space-between; align-items:center; gap:10px; padding:6px 4px 12px;}
+    .badge{display:inline-flex; align-items:center; gap:10px;
+      padding:10px 12px; border-radius:999px; background: rgba(255,255,255,.70);
+      border:1px solid rgba(255,255,255,.55); box-shadow:0 14px 36px rgba(0,0,0,.16);
+      backdrop-filter: blur(10px); -webkit-backdrop-filter: blur(10px);
+      font-weight:1000; letter-spacing:.2px;
+    }
+    .dot{width:10px;height:10px;border-radius:50%;
+      background: radial-gradient(circle at 30% 30%, #fff, var(--gold));
+      box-shadow:0 0 0 6px rgba(255,204,85,.18), 0 0 20px rgba(255,204,85,.30);
+    }
+    .date{font-size:12px; font-weight:1000; color:rgba(255,255,255,.88); text-align:right; text-shadow:0 10px 18px rgba(0,0,0,.30);}
+
+    .card{border:1px solid rgba(255,255,255,.55);
+      background: linear-gradient(180deg, var(--glass), var(--glass2));
+      border-radius:var(--r); box-shadow:var(--shadow); overflow:hidden; margin-bottom:14px;}
+    .inner{padding:18px 16px; position:relative;}
+    h1,h2,p{margin:0}
+    h1{font-size:28px; line-height:1.12; letter-spacing:-.45px; margin-bottom:10px;}
+    h2{font-size:22px; letter-spacing:-.2px; margin-bottom:10px;}
+    .sub{font-size:14px; line-height:1.5; color:var(--mut); font-weight:950;}
+    .tiny{margin-top:10px; text-align:center; font-size:12px; font-weight:1000; color:rgba(18,7,10,.58);}
+
+    .steps{display:flex; gap:8px; flex-wrap:wrap; margin-top:14px;}
+    .step{padding:8px 10px; border-radius:999px; background: rgba(255,255,255,.74);
+      border:1px solid rgba(18,7,10,.08); font-size:12px; font-weight:1000; color:rgba(18,7,10,.78);}
+    .step.on{outline:2px solid rgba(255,204,85,.35);}
+
+    .actions{display:flex; flex-direction:column; gap:10px; margin-top:16px; position:relative;}
+    button{width:100%; padding:14px 14px; border-radius:16px; border:1px solid rgba(18,7,10,.10);
+      background: rgba(255,255,255,.90); color:var(--ink); font-size:16px; font-weight:1100; letter-spacing:.2px;
+      box-shadow:0 16px 30px rgba(18,7,10,.12); transition: transform .08s ease; position:relative;}
+    button:active{transform:scale(.99)}
+    button.primary{background: linear-gradient(180deg, rgba(255,255,255,.96), rgba(255,255,255,.78));
+      border-color: rgba(255,204,85,.35); box-shadow:0 18px 40px rgba(255,204,85,.10), 0 16px 30px rgba(18,7,10,.12);}
+    button[disabled]{opacity:.55; filter:saturate(.7);}
+
+    .confetti{position:fixed; inset:0; pointer-events:none; overflow:hidden; z-index:99;}
+    .c{position:absolute; width:10px; height:14px; border-radius:4px; opacity:.95; transform: translateY(-30px) rotate(0deg); animation: fall linear forwards;}
+    @keyframes fall{to{transform: translateY(110vh) rotate(720deg);} }
+    .hidden{display:none !important;}
+
+    .spotlight{margin-top:14px; border-radius:20px; border:1px solid rgba(18,7,10,.10);
+      background: rgba(255,255,255,.78); box-shadow:0 14px 26px rgba(18,7,10,.10); padding:14px; text-align:center; position:relative; overflow:hidden;}
+    .spotlight:before{content:""; position:absolute; inset:-40px -40px auto auto; width:220px;height:220px;border-radius:50%;
+      background: radial-gradient(circle at 30% 30%, rgba(255,204,85,.55), rgba(255,204,85,0) 70%); opacity:.9; transform: rotate(18deg);}
+    .count{font-size:44px; font-weight:1200; letter-spacing:-1px; filter: drop-shadow(0 16px 30px rgba(0,0,0,.12));}
+    .countSub{margin-top:6px; font-size:12px; font-weight:1000; color:rgba(18,7,10,.64);}
+
+    .btnArea{position:relative;}
+    #humbleBtn{position:absolute; left:0; top:0; width:100%;}
+    .hint{text-align:center; font-size:12px; font-weight:1000; color:rgba(18,7,10,.60); margin-top:8px;}
+
+    .plate{margin-top:14px; border-radius:20px; border:1px solid rgba(18,7,10,.10);
+      background: rgba(255,255,255,.80); box-shadow:0 14px 26px rgba(18,7,10,.10); padding:14px;}
+    .plateHead{display:flex; justify-content:space-between; align-items:center; gap:10px; font-weight:1100; color:rgba(18,7,10,.72); font-size:12px;}
+    .plateName{margin-top:10px; font-size:18px; font-weight:1200; letter-spacing:-.2px;}
+    .chips2{display:flex; gap:8px; flex-wrap:wrap; margin-top:10px;}
+    .chip2{padding:10px 10px; border-radius:16px; border:1px solid rgba(18,7,10,.10); background: rgba(255,255,255,.92);
+      font-weight:1100; font-size:13px; user-select:none; -webkit-user-select:none; touch-action: manipulation; position:relative; overflow:hidden;}
+    .chip2:after{content:""; position:absolute; inset:-30px -30px auto auto; width:120px;height:120px;border-radius:50%;
+      background: radial-gradient(circle at 30% 30%, rgba(255,204,85,.35), rgba(255,204,85,0) 70%); opacity:.7;}
+    .chip2.sel{outline:2px solid rgba(255,204,85,.55); box-shadow:0 18px 38px rgba(255,204,85,.14); transform: translateY(-1px);}
+
+    .meter{margin-top:14px; border-radius:18px; border:1px solid rgba(18,7,10,.10); background: rgba(255,255,255,.80);
+      box-shadow:0 14px 26px rgba(18,7,10,.10); padding:12px; text-align:center;}
+    .bar{height:14px; border-radius:999px; background: rgba(18,7,10,.10); overflow:hidden; border:1px solid rgba(18,7,10,.10); margin-top:10px;}
+    .bar > div{height:100%; width:0%; background: linear-gradient(90deg, var(--gold), #fff1c8, var(--gold2)); border-radius:999px; transition: width .10s ease;}
+    .meterRow{display:flex; justify-content:space-between; margin-top:10px; font-size:12px; font-weight:1100; color:rgba(18,7,10,.68);}
+
+    .signature{margin-top:12px; text-align:center; font-size:12px; font-weight:1100; color:rgba(18,7,10,.68);}
+  </style>
+</head>
+<body>
+  <div class="glitter"></div>
+  <div class="confetti hidden" id="confetti"></div>
+
+  <div class="wrap">
+    <div class="phone">
+      <div class="top">
+        <div class="badge"><span class="dot"></span> Red Carpet Moment</div>
+        <div class="date" id="date"></div>
+      </div>
+
+      <section class="card" id="s1"><div class="inner">
+        <h1>Radhika, pause. This is a win. 🏆</h1>
+        <p class="sub">Today isn’t “just bonus day”. It’s proof that what you did mattered.</p>
+        <div class="steps">
+          <span class="step on">1) Spotlight</span><span class="step">2) Claim</span><span class="step">3) Engrave</span><span class="step">4) Ovation</span><span class="step">5) Trophy</span>
+        </div>
+        <div class="actions"><button class="primary" id="to2">Turn on the spotlight ✨</button></div>
+        <div class="signature">Sameer</div>
+      </div></section>
+
+      <section class="card hidden" id="s2"><div class="inner">
+        <h2>Spotlight on: Radhika 🌟</h2>
+        <p class="sub">Quick countdown. Then your moment begins.</p>
+        <div class="spotlight">
+          <div class="count" id="count">3</div>
+          <div class="countSub" id="countSub">get ready…</div>
+        </div>
+        <div class="actions"><button class="primary" id="to3" disabled>Continue</button></div>
+        <div class="steps">
+          <span class="step on">1) Spotlight</span><span class="step">2) Claim</span><span class="step">3) Engrave</span><span class="step">4) Ovation</span><span class="step">5) Trophy</span>
+        </div>
+        <div class="signature">Sameer</div>
+      </div></section>
+
+      <section class="card hidden" id="s3"><div class="inner">
+        <h2>Claim the win</h2>
+        <p class="sub">Are you taking the credit, or pretending it “was nothing”?</p>
+        <div class="actions btnArea" id="claimArea">
+          <button class="primary" id="claimBtn">I’m taking the credit 😌</button>
+          <button id="humbleBtn">It was nothing 🙈</button>
+          <div class="hint">Try tapping “It was nothing”… it won’t let you 😄</div>
+        </div>
+        <div class="steps">
+          <span class="step">1) Spotlight</span><span class="step on">2) Claim</span><span class="step">3) Engrave</span><span class="step">4) Ovation</span><span class="step">5) Trophy</span>
+        </div>
+        <div class="signature">Sameer</div>
+      </div></section>
+
+      <section class="card hidden" id="s4"><div class="inner">
+        <h2>Trophy engraving 🥇</h2>
+        <p class="sub">Pick <b>3</b> words. This becomes your trophy plate.</p>
+        <div class="plate">
+          <div class="plateHead"><span>Trophy plate</span><span><span id="pickCount">0</span>/3 selected</span></div>
+          <div class="plateName">RADHIKA</div>
+          <div class="chips2" id="engrave">
+            <div class="chip2" data-w="Consistency">Consistency</div>
+            <div class="chip2" data-w="Ownership">Ownership</div>
+            <div class="chip2" data-w="Standards">Standards</div>
+            <div class="chip2" data-w="Focus">Focus</div>
+            <div class="chip2" data-w="Courage">Courage</div>
+            <div class="chip2" data-w="Resilience">Resilience</div>
+          </div>
+        </div>
+        <div class="actions"><button class="primary" id="to5" disabled>Next: standing ovation ➜</button></div>
+        <div class="steps">
+          <span class="step">1) Spotlight</span><span class="step">2) Claim</span><span class="step on">3) Engrave</span><span class="step">4) Ovation</span><span class="step">5) Trophy</span>
+        </div>
+        <div class="signature">Sameer</div>
+      </div></section>
+
+      <section class="card hidden" id="s5"><div class="inner">
+        <h2>Standing ovation 👏</h2>
+        <p class="sub">Tap CLAP to bring the room to <b>100%</b>.</p>
+        <div class="meter">
+          <div style="font-size:14px;font-weight:1100;color:rgba(18,7,10,.78)">Audience volume</div>
+          <div class="bar"><div id="applauseBar"></div></div>
+          <div class="meterRow"><span>Applause: <span id="applauseNum">0</span>%</span><span>Gold standard</span></div>
+          <div class="actions" style="margin-top:12px">
+            <button class="primary" id="clapBtn">CLAP 👏</button>
+            <button class="primary" id="to6" disabled>Reveal trophy message 🏆</button>
+          </div>
+        </div>
+        <div class="steps">
+          <span class="step">1) Spotlight</span><span class="step">2) Claim</span><span class="step">3) Engrave</span><span class="step on">4) Ovation</span><span class="step">5) Trophy</span>
+        </div>
+        <div class="signature">Sameer</div>
+      </div></section>
+
+      <section class="card hidden" id="s6"><div class="inner">
+        <h2>Your trophy message 🏆</h2>
+        <p class="sub" id="finalMsg"></p>
+        <div class="actions">
+          <button class="primary" id="more">Encore confetti ✨</button>
+          <button id="wa">Send Sameer your trophy plate on WhatsApp</button>
+        </div>
+        <div class="steps">
+          <span class="step">1) Spotlight</span><span class="step">2) Claim</span><span class="step">3) Engrave</span><span class="step">4) Ovation</span><span class="step on">5) Trophy</span>
+        </div>
+        <div class="signature">Sameer</div>
+      </div></section>
+
+    </div>
+  </div>
+
+<script>
+  const d = new Date();
+  document.getElementById('date').textContent =
+    d.toLocaleDateString(undefined,{weekday:'short', month:'short', day:'numeric'});
+
+  const ids = ['s1','s2','s3','s4','s5','s6'];
+  const screens = ids.map(id => document.getElementById(id));
+  function show(n){
+    screens.forEach((el,i)=> el.classList.toggle('hidden', i!==n));
+    window.scrollTo({top:0, behavior:'auto'});
+  }
+
+  const conf=document.getElementById('confetti');
+  function confettiBurst(count=200){
+    conf.innerHTML='';
+    conf.classList.remove('hidden');
+    const colors=['#ffd166','#ffffff','#ffcc55','#ff006e','#8338ec','#3a86ff'];
+    for(let i=0;i<count;i++){
+      const el=document.createElement('div');
+      el.className='c';
+      el.style.left=(Math.random()*100)+'vw';
+      el.style.animationDuration=(2.0+Math.random()*2.1)+'s';
+      el.style.animationDelay=(Math.random()*0.10)+'s';
+      el.style.background=colors[Math.floor(Math.random()*colors.length)];
+      el.style.opacity=(0.72+Math.random()*0.28);
+      el.style.width=(8+Math.random()*8)+'px';
+      el.style.height=(10+Math.random()*18)+'px';
+      conf.appendChild(el);
+    }
+    setTimeout(()=>conf.classList.add('hidden'), 4200);
+    if(navigator.vibrate) navigator.vibrate([14,10,14]);
+  }
+
+  document.getElementById('to2').addEventListener('click', ()=>{
+    confettiBurst(160);
+    show(1);
+    startCountdown();
+  });
+
+  const countEl = document.getElementById('count');
+  const subEl = document.getElementById('countSub');
+  const to3 = document.getElementById('to3');
+  let running = false;
+
+  function startCountdown(){
+    if(running) return;
+    running = true;
+    let n = 3;
+    countEl.textContent = n;
+    subEl.textContent = "get ready…";
+    to3.disabled = true;
+    const timer = setInterval(()=>{
+      n--;
+      if(n>0){
+        countEl.textContent = n;
+        confettiBurst(60);
+      }else{
+        clearInterval(timer);
+        countEl.textContent = "✨";
+        subEl.textContent = "spotlight locked.";
+        confettiBurst(240);
+        to3.disabled = false;
+      }
+    }, 700);
+  }
+
+  to3.addEventListener('click', ()=>{
+    confettiBurst(160);
+    show(2);
+  });
+
+  const humbleBtn = document.getElementById('humbleBtn');
+  const claimBtn = document.getElementById('claimBtn');
+  const claimArea = document.getElementById('claimArea');
+
+  function dodge(){
+    const area = claimArea.getBoundingClientRect();
+    const b = humbleBtn.getBoundingClientRect();
+    const maxX = area.width - b.width - 6;
+    const maxY = area.height - b.height - 6;
+    const x = Math.max(0, Math.min(maxX, Math.random()*maxX));
+    const y = Math.max(0, Math.min(maxY, Math.random()*maxY));
+    humbleBtn.style.width = b.width + 'px';
+    humbleBtn.style.position = 'absolute';
+    humbleBtn.style.left = x + 'px';
+    humbleBtn.style.top  = y + 'px';
+    humbleBtn.style.transform = 'rotate(' + (Math.random()*8 - 4) + 'deg)';
+    confettiBurst(35);
+  }
+  humbleBtn.addEventListener('pointerdown', (e)=>{ e.preventDefault(); dodge(); }, {passive:false});
+  humbleBtn.addEventListener('pointerenter', ()=> dodge());
+
+  claimBtn.addEventListener('click', ()=>{
+    confettiBurst(220);
+    show(3);
+  });
+
+  const chips = Array.from(document.querySelectorAll('#engrave .chip2'));
+  const pickCount = document.getElementById('pickCount');
+  const to5 = document.getElementById('to5');
+  const picked = new Set();
+
+  chips.forEach(c=>{
+    c.addEventListener('click', ()=>{
+      const w = c.dataset.w;
+      if(c.classList.contains('sel')){
+        c.classList.remove('sel');
+        picked.delete(w);
+      }else{
+        if(picked.size>=3) return;
+        c.classList.add('sel');
+        picked.add(w);
+        confettiBurst(45);
+      }
+      pickCount.textContent = picked.size;
+      to5.disabled = (picked.size!==3);
+    });
+  });
+
+  to5.addEventListener('click', ()=>{
+    confettiBurst(180);
+    show(4);
+  });
+
+  let applause = 0;
+  const bar = document.getElementById('applauseBar');
+  const num = document.getElementById('applauseNum');
+  const to6 = document.getElementById('to6');
+
+  document.getElementById('clapBtn').addEventListener('click', ()=>{
+    applause = Math.min(100, applause + (16 + Math.floor(Math.random()*13)));
+    bar.style.width = applause + '%';
+    num.textContent = applause;
+    confettiBurst(40);
+    if(applause >= 100){
+      to6.disabled = false;
+      confettiBurst(280);
+    }
+  });
+
+  function buildMessage(){
+    const words = Array.from(picked);
+    const plate = words.join(" • ");
+    return [
+      `Radhika, I hope you’re letting yourself feel this.`,
+      `Because this isn’t “a bonus” — it’s a stamp that says: your work has impact.`,
+      `Your trophy plate reads: <b>${plate}</b>. That’s not hype. That’s you.`,
+      `Don’t play it down. Don’t act casual.`,
+      `Take the win. Keep your head high. You earned this properly.`,
+      `Sameer`
+    ].join("<br/><br/>");
+  }
+
+  to6.addEventListener('click', ()=>{
+    document.getElementById('finalMsg').innerHTML = buildMessage();
+    confettiBurst(320);
+    show(5);
+  });
+
+  document.getElementById('more').addEventListener('click', ()=> confettiBurst(260));
+
+  document.getElementById('wa').addEventListener('click', ()=>{
+    const plate = Array.from(picked).join(" • ");
+    const text = `RED CARPET ✅\nMy trophy plate: ${plate}\nVerdict: taking the win properly 😌`;
+    window.location.href = "https://wa.me/?text=" + encodeURIComponent(text);
+  });
+
+  show(0);
+</script>
+</body>
+</html>
